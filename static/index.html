@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosycrow Audiobooks - Pip & Posy</title>
+    <link rel="stylesheet" href="/static/main.css">
+</head>
+<body>
+    <header>
+        <h1>Pip & Posy Tales</h1>
+        <p>Pick a story to listen to!</p>
+    </header>
+
+    <div class="container">
+        <ul class="book-list" id="book-list">
+            <!-- Books will be loaded here -->
+        </ul>
+    </div>
+
+    <div class="player-container" id="player-container">
+        <div>Now playing: <span id="current-title"></span></div>
+        <audio id="audio-player" controls autoplay>
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+    <script src="/static/main.js"></script>
+</body>
+</html>

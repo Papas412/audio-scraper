@@ -1,0 +1,110 @@
+:root {
+    --primary: #ff6b6b;
+    --secondary: #4ecdc4;
+    --dark: #2d3436;
+    --light: #f9f9f9;
+    --accent: #ffe66d;
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light);
+    color: var(--dark);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+header {
+    background-color: var(--primary);
+    color: white;
+    width: 100%;
+    padding: 2rem 0;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+h1 { margin: 0; font-size: 2.5rem; }
+.container {
+    max-width: 800px;
+    width: 90%;
+    margin: 2rem 0;
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+.book-list {
+    list-style: none;
+    padding: 0;
+}
+.book-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+    transition: background 0.3s;
+    border-radius: 8px;
+}
+.book-item:hover {
+    background-color: #f0fdfc;
+}
+.book-name {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+button {
+    background-color: var(--secondary);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, background 0.2s;
+}
+button:hover {
+    background-color: #3eb7ae;
+    transform: scale(1.05);
+}
+button:active {
+    transform: scale(0.95);
+}
+.player-container {
+    position: sticky;
+    bottom: 2rem;
+    width: 100%;
+    max-width: 800px;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    border: 2px solid var(--accent);
+}
+#current-title {
+    font-weight: bold;
+    color: var(--primary);
+}
+audio {
+    width: 100%;
+}
+.loader {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--secondary);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 2s linear infinite;
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 10px;
+    display: none;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
