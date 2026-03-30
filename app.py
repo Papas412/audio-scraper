@@ -48,18 +48,16 @@ def get_audio(index: int):
 
 @app.post("/books")
 def add_book(name: str, url: str):
-    if any(book["name"] == name for book in AUDIO_BOOKS):
+    if book_exists(name):
         raise HTTPException(status_code=400, detail="Book already exists")
     AUDIO_BOOKS.append({"name": name, "url": url})
-    return Book(name=name, index=[book["name"] for book in AUDIO_BOOKS].index(name))
+    return Book(name=name, index=len(AUDIO_BOOKS) - 1)
 
 @app.delete("/books/{index}")
 def delete_book(index: int):
-    if not book_exists(AUDIO_BOOKS[index]["name"]):
-        raise HTTPException(status_code=404, detail="Book not found")
-    AUDIO_BOOKS.pop(index)
-    return Book(name=AUDIO_BOOKS[index]["name"], index=index)
-    
+    book = book_at_index(index)
+    AUDIO_BOOKS.pop(book.index)
+    return book
 
 if __name__ == "__main__":
     uvicorn.run("app:app", host="0.0.0.0", port=8000, reload=True)
